@@ -15,7 +15,7 @@ function play(v, isLive = false) {
   if (isLive) { if (live && live !== v) live.muted = true; live = v; }
   v.muted = !(isLive && soundOn);
   if (reduceMotion) return;
-  v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); // browsers may refuse sound before a click
+  v.play().catch(e => { if (e.name === 'NotAllowedError' && !v.muted) { v.muted = true; v.play().catch(() => {}); } }); // browsers may refuse sound before a click
 }
 const stop = v => { v.pause(); if (live === v) { v.muted = true; live = null; } };
 const soundBtn = $('.sound-toggle');
@@ -28,7 +28,8 @@ setSound(soundOn);
 soundBtn.addEventListener('click', () => setSound(!soundOn));
 
 // The menu bar gets a dark fade once content can pass under it, and the phone menu closes when a link is used.
-const bar = () => document.documentElement.classList.toggle('scrolled', scrollY > 12);
+const pinned = $('.hero'); // home: the opening stays put for a while, so wait until it moves
+const bar = () => document.documentElement.classList.toggle('scrolled', pinned ? pinned.getBoundingClientRect().top < -12 : scrollY > 12);
 addEventListener('scroll', bar, { passive: true }); bar();
 $('.menu').addEventListener('click', e => { if (e.target.closest('a')) $('.menu').hidePopover(); });
 
@@ -80,6 +81,8 @@ if (loader) {
       $('[data-enter="sound"]', loader).focus({ preventScroll: true });
     })();
     document.body.style.overflow = 'hidden';
+    const behind = $$('body > *').filter(n => n !== loader); // keep the keyboard on the loader
+    behind.forEach(n => { n.inert = true; });
     $$('[data-enter]', loader).forEach(b => b.addEventListener('click', () => {
       setSound(b.dataset.enter === 'sound');
       store.set('entered', '1');
@@ -87,6 +90,7 @@ if (loader) {
       document.documentElement.classList.add('dealing');
       dispatchEvent(new Event('hero:enter'));
       document.body.style.overflow = '';
+      behind.forEach(n => { n.inert = false; });
       setTimeout(() => { loader.remove(); document.documentElement.classList.add('entered'); }, 1400);
       $('.brand').focus({ preventScroll: true });
     }));
@@ -104,7 +108,7 @@ if (index) {
     if (!wide.matches || !on) return;
     const o = index.getBoundingClientRect(), at = (n, x, y) => { const r = n.getBoundingClientRect(); return [r.left - o.left + r.width * x, r.top - o.top + r.height * y]; };
     const h = at($('h2 a', on), 1, .5); h[0] += 14;
-    // Plugs in at the left of each frame and leaves from the right, like the nodes in the opening scene.
+    // Plugs in at the left of each frame and leaves from the right, like a patch cable.
     const stops = $$('li img', on).map(i => [at(i, 0, .5), at(i, 1, .5)]).sort((a, b) => a[0][0] - b[0][0]);
     let from = h, d = '', dots = [h];
     stops.forEach(([a, b], n) => {

@@ -117,6 +117,7 @@ void main(){
   let visible = true;
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
 
+  const hero = document.querySelector('.hero');
   function draw(t) {
     // Phones (no cursor): the revealed patch drifts slowly on its own.
     if (touch || (!reduceMotion && performance.now() - lastMove > 4000)) {
@@ -126,14 +127,15 @@ void main(){
     const k = reduceMotion ? 1 : .12;
     cur.x += (target.x - cur.x) * k;
     cur.y += (target.y - cur.y) * k;
-    if (heroInk) {   // the home scene draws the same lines, so its glass can bend them
+    const past = hero ? Math.max(0, -hero.getBoundingClientRect().top) / innerHeight : 0; // how far the pinned opening has left
+    if (heroInk) {   // the home scene draws the same lines behind the bouquet
       heroInk.x = cur.x; heroInk.y = cur.y; heroInk.t = reduceMotion ? 0 : t / 1000;
-      if (scrollY < 1 && document.querySelector('.hero.has-3d')) return;
+      if (!past && hero.classList.contains('has-3d')) return;
     }
     gl.uniform2f(uCur, cur.x, cur.y);
     gl.uniform1f(uTime, reduceMotion ? 0 : t / 1000);
     gl.uniform1f(uScroll, scrollY / innerHeight);
-    const quiet = heroInk ? Math.min(1, scrollY / innerHeight * 1.4) : 1; // full strength only behind the opening
+    const quiet = heroInk ? Math.min(1, past * 1.4) : 1; // full strength only behind the opening
     gl.uniform1f(uInk, touch ? .45 - quiet * .15 : .95 - quiet * .57);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

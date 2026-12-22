@@ -8,13 +8,12 @@
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="font.css">
-  <link rel="stylesheet" href="styles.css?v=mxyfd9br">
+  <link rel="stylesheet" href="styles.css?v=mxylm98m">
   <script>document.documentElement.classList.replace('no-js','js');try{if(sessionStorage.entered)document.documentElement.classList.add('entered')}catch(e){}</script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script type="importmap">
     { "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
     } }
   </script>
 </head>
@@ -50,14 +49,15 @@
       <button type="button" data-enter="mute">Enter without sound</button>
     </div>
   </div>
-  <header class="hero" id="top">
+  <div class="hero-track" id="top"><header class="hero">
     <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <a class="hero-label" hidden></a>
     <h1 class="hero-name">Harsh <br>Dalal</h1>
     <div class="hero-foot">
       <p class="hero-role"><strong>Creative technologist.</strong> AI films and 3D work, made repeatable.</p>
       <a class="btn" href="#work">See the work</a>
     </div>
-  </header>
+  </header></div>
   <script type="application/json" id="cards">[{"id":"cinematic","name":"AI cinematic films","short":"Cinematic","file":"cinematic.html","count":"5 films"},{"id":"anime","name":"AI anime","short":"Anime","file":"anime.html","count":"4 films"},{"id":"blockout","name":"Blender blockout workflow","short":"Blockout","file":"blockout.html","count":"2 films"},{"id":"pixel","name":"Pixel art workflow","short":"Pixel art","file":"pixel.html","count":"4 pieces"},{"id":"3d","name":"3D work","short":"3D","file":"3d.html","count":"8 projects"}]</script>
   <main id="main">
     <section class="index" id="work" aria-label="All work">
@@ -139,8 +139,8 @@
     </div>
   </dialog>
 
-  <script src="site.js?v=mxyfd9br" defer></script>
-  <script src="bg.js?v=mxyfd9br" defer></script>
-  <script type="module" src="hero.js?v=mxyfd9br"></script>
+  <script src="site.js?v=mxylm98m" defer></script>
+  <script src="bg.js?v=mxylm98m" defer></script>
+  <script type="module" src="hero.js?v=mxylm98m" onerror="document.documentElement.classList.add('no-3d');window.dispatchEvent(new CustomEvent('hero:progress',{detail:1}))"></script>
 </body>
 </html>
