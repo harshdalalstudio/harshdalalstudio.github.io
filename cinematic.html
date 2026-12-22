@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI cinematic films — Harsh Dalal</title>
+  <meta name="description" content="AI cinematic films by Harsh Dalal. Live-action style shorts and brand films. Open one to watch it and read how it was made.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="styles.css?v=mxyfd9br">
+  <script>document.documentElement.classList.replace('no-js','js');try{if(sessionStorage.entered)document.documentElement.classList.add('entered')}catch(e){}</script>
+</head>
+<body class="page-cinematic">
+  <canvas class="relief" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="brand" translate="no">Harsh Dalal</a>
+    <span class="nav-links">
+      <a href="cinematic.html" aria-current="page">Cinematic</a>
+      <a href="anime.html">Anime</a>
+      <a href="blockout.html">Blockout</a>
+      <a href="pixel.html">Pixel art</a>
+      <a href="3d.html">3D</a>
+    </span>
+    <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
+    <a class="nav-cta" href="#contact">Hire me</a>
+  </nav>
+  <div class="menu" id="menu" popover>
+    <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+    <a href="cinematic.html" aria-current="page">AI cinematic films</a>
+    <a href="anime.html">AI anime</a>
+    <a href="blockout.html">Blender blockout workflow</a>
+    <a href="pixel.html">Pixel art workflow</a>
+    <a href="3d.html">3D work</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <main id="main">
+    <header class="cat-head">
+      <h1 style="view-transition-name:cat-cinematic">AI cinematic films</h1>
+      <p>Live-action style shorts and brand films. Open one to watch it and read how it was made.</p>
+    </header>
+    <section class="screening" aria-label="Films">
+      <div class="screen">
+        <div class="screen-frame"><video class="clip" loop muted playsinline poster="images/posters/ninety-six-tiles.jpg" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="screen-foot"><div aria-live="polite"><h2></h2><p></p></div><span class="screen-actions"></span></div>
+      </div>
+      <ul class="playlist">
+        <li><button type="button" data-slug="ninety-six-tiles" data-note="Two people, one café table, one sheet of paper." data-img="images/posters/ninety-six-tiles.jpg"><img src="images/posters/ninety-six-tiles.jpg" alt="" width="160" height="90"><b>Ninety-Six Tiles</b><span>1:00</span></button></li>
+        <li><button type="button" data-slug="lady-gangster" data-note="One man walks into a warehouse to get a girl back." data-img="images/posters/lady-gangster.jpg"><img src="images/posters/lady-gangster.jpg" alt="" width="160" height="90"><b>Lady Gangster</b><span>1:57</span></button></li>
+        <li><button type="button" data-slug="district" data-note="A launch film for District Play in Bhopal." data-img="images/posters/district.jpg"><img src="images/posters/district.jpg" alt="" width="160" height="90"><b>District Play × Bhopal</b><span>0:26</span></button></li>
+        <li><button type="button" data-slug="look-2" data-note="Two friends, 2010 and 2026, for District by Zomato." data-img="images/posters/look-2.jpg"><img src="images/posters/look-2.jpg" alt="" width="160" height="90"><b>Let’s Get Some Food</b><span>0:46</span></button></li>
+        <li><button type="button" data-slug="replica" data-note="A vertical spec film for the Maison Margiela fragrance." data-img="images/posters/replica.jpg"><img src="images/posters/replica.jpg" alt="" width="160" height="90"><b>Replica’s Lazy Sunday Morning</b><span>0:29</span></button></li>
+      </ul>
+    </section>
+    <a class="next" href="anime.html"><span>Next</span><b style="view-transition-name:cat-anime">AI anime</b></a>
+  </main>
+  <footer class="contact" id="contact">
+    <h2>Let’s make something.</h2>
+    <a class="mail" href="mailto:harshdalal2000@gmail.com" translate="no">harshdalal2000@gmail.com</a>
+    <p>Pune, India. Available for freelance. <a href="https://www.behance.net/harshdalal">See more on Behance</a></p>
+  </footer>
+  <dialog class="player" aria-labelledby="player-title">
+    <div class="player-bar"><h2 id="player-title"></h2><button type="button" class="player-close">Close</button></div>
+    <div class="player-body">
+      <video controls playsinline></video>
+      <div class="notes">
+        <div class="notes-story"><h3>The film</h3><p class="story"></p><p class="tools"></p></div>
+        <div><h3>How I made it</h3><ol class="flow"></ol></div>
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" id="films">{"ninety-six-tiles":{"story":"They sit across from each other and neither one is saying it. Then a sheet of paper slides over the marble, she reads it, and the whole table relaxes.","made":[["Fix the two faces","Extreme close-ups leave nowhere to hide, so both characters are locked before any scene is made."],["Fix the café","Orange booth, teal wall, round lamps, two cups. The same set has to survive every angle."],["Cover it like a real scene","A wide, over the shoulder both ways, close-ups, then hands on the paper."],["Check across the cuts","Clothes, cups and eyelines are compared shot to shot before the edit."]],"tools":"AI image and video models, video editing","img":"images/posters/ninety-six-tiles.jpg"},"lady-gangster":{"story":"A girl is tied to a chair under a single lamp. The woman behind the desk knows he will come, and he does, alone, past a line of men with blades. She thinks she still holds the last card.","made":[["Fix the cast","The man, the girl and the boss are settled first, so every shot starts from the same three faces."],["Fix the room","One warehouse, one warm lamp, cold windows behind. That light is what ties the fight to the quiet scenes."],["Generate by scene","Dialogue is held in long close-ups. The fight is broken into short, wide actions that cut together."],["Edit","Cut in widescreen, with English subtitles."]],"tools":"AI image and video models, video editing","img":"images/posters/lady-gangster.jpg"},"district":{"story":"Bhopal plays everywhere: a dive into the lake, football in front of the mosque, padel while a tiger walks past the court. It opens with a paddle carried in on a brass tray, like royalty.","made":[["Start with the city","Each sport is paired with something that could only be Bhopal: the lake, the mosque, the forest, the statue."],["Build each frame","Every pairing gets its own key image, with real sunlight and a clear silhouette."],["Set it moving","One simple action per shot: a dive, a kick, a serve, a swing."],["Finish","Cut, colour and the end title in Premiere Pro and After Effects."]],"tools":"Higgsfield, Photoshop, Premiere Pro, After Effects","img":"images/posters/district.jpg"},"look-2":{"story":"In 2010 one friend knocks on the door and they end the day eating green mangoes on a step. In 2026 it is 3:58, he can’t sleep, and one text does the same job.","made":[["Match two ages","Two boys and two men have to read as the same friends, so hair, build and colours carry across."],["Repeat the staging","The door, then the two of them side by side. The second half mirrors the first."],["Generate each scene","Warm daylight for 2010, lamps and a metro platform for 2026."],["Add the graphics","Year titles, chat bubbles and the closing line are animated on top in the edit."]],"tools":"AI image and video models, motion graphics","img":"images/posters/look-2.jpg"},"replica":{"story":"Leaf shadows on linen, a hand in the sheets, bare feet on a rug, then the bottle beside a pear. It tries to show what the perfume smells like: soft skin and bed linen.","made":[["Read the label","The bottle’s own words became the shot list: Sunday, skin, linen."],["Set one light","Low morning sun through leaves, in every single frame."],["Keep to details","Hands, feet, fabric and skin, framed tall for a phone."],["Finish","Slow cuts and small serif captions, made in Premiere Pro and After Effects."]],"tools":"AI image and video models, Photoshop, Premiere Pro, After Effects","tall":true,"img":"images/posters/replica.jpg"}}</script>
+
+  <script src="site.js?v=mxyfd9br" defer></script>
+  <script src="bg.js?v=mxyfd9br" defer></script>
+</body>
+</html>

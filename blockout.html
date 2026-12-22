@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Blender blockout workflow — Harsh Dalal</title>
+  <meta name="description" content="Blender blockout workflow by Harsh Dalal. I set the camera, timing and movement with simple shapes in Blender. The final shot is generated to match.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="styles.css?v=mxyfd9br">
+  <script>document.documentElement.classList.replace('no-js','js');try{if(sessionStorage.entered)document.documentElement.classList.add('entered')}catch(e){}</script>
+</head>
+<body class="page-blockout">
+  <canvas class="relief" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="brand" translate="no">Harsh Dalal</a>
+    <span class="nav-links">
+      <a href="cinematic.html">Cinematic</a>
+      <a href="anime.html">Anime</a>
+      <a href="blockout.html" aria-current="page">Blockout</a>
+      <a href="pixel.html">Pixel art</a>
+      <a href="3d.html">3D</a>
+    </span>
+    <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
+    <a class="nav-cta" href="#contact">Hire me</a>
+  </nav>
+  <div class="menu" id="menu" popover>
+    <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+    <a href="cinematic.html">AI cinematic films</a>
+    <a href="anime.html">AI anime</a>
+    <a href="blockout.html" aria-current="page">Blender blockout workflow</a>
+    <a href="pixel.html">Pixel art workflow</a>
+    <a href="3d.html">3D work</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <main id="main">
+    <header class="cat-head">
+      <h1 style="view-transition-name:cat-blockout">Blender blockout workflow</h1>
+      <p>I set the camera, timing and movement with simple shapes in Blender. The final shot is generated to match.</p>
+    </header>
+    <section class="bench" aria-label="Blockout and final, compared">
+      <div class="compare" style="--split:50%">
+        <video class="cmp-final" muted loop playsinline poster="images/posters/bedroom-final.jpg" aria-hidden="true" tabindex="-1"></video>
+        <div class="cmp-top"><video class="cmp-block" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div>
+        <span class="tag tag-l">Blockout</span><span class="tag tag-r">Final</span>
+        <span class="cmp-handle" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Show more of the blockout or the final shot">
+      </div>
+      <p class="bench-now" aria-live="polite"><b>Bedroom</b> from Emma and Joey</p>
+      <ul class="shots">
+        <li><button type="button" aria-pressed="false" data-a="videos/compare-blockout.mp4" data-b="videos/compare-final.mp4" data-img="images/posters/compare-final.jpg" data-film="Steppe Run"><img src="images/posters/compare-final.jpg" alt="" width="160" height="90"><span>Open field</span></button></li>
+        <li><button type="button" aria-pressed="true" data-a="videos/shots/bedroom-blockout.mp4" data-b="videos/shots/bedroom-final.mp4" data-img="images/posters/bedroom-final.jpg" data-film="Emma and Joey"><img src="images/posters/bedroom-final.jpg" alt="" width="160" height="90"><span>Bedroom</span></button></li>
+        <li><button type="button" aria-pressed="false" data-a="videos/shots/bathroom-blockout.mp4" data-b="videos/shots/bathroom-final.mp4" data-img="images/posters/bathroom-final.jpg" data-film="Emma and Joey"><img src="images/posters/bathroom-final.jpg" alt="" width="160" height="90"><span>Bathroom</span></button></li>
+        <li><button type="button" aria-pressed="false" data-a="videos/shots/stairs-blockout.mp4" data-b="videos/shots/stairs-final.mp4" data-img="images/posters/stairs-final.jpg" data-film="Emma and Joey"><img src="images/posters/stairs-final.jpg" alt="" width="160" height="90"><span>Stairs</span></button></li>
+        <li><button type="button" aria-pressed="false" data-a="videos/shots/kitchen-blockout.mp4" data-b="videos/shots/kitchen-final.mp4" data-img="images/posters/kitchen-final.jpg" data-film="Emma and Joey"><img src="images/posters/kitchen-final.jpg" alt="" width="160" height="90"><span>Kitchen</span></button></li>
+        <li><button type="button" aria-pressed="false" data-a="videos/shots/skateboard-blockout.mp4" data-b="videos/shots/skateboard-final.mp4" data-img="images/posters/skateboard-final.jpg" data-film="Emma and Joey"><img src="images/posters/skateboard-final.jpg" alt="" width="160" height="90"><span>Skateboard</span></button></li>
+        <li><button type="button" aria-pressed="false" data-a="videos/shots/road-blockout.mp4" data-b="videos/shots/road-final.mp4" data-img="images/posters/road-final.jpg" data-film="Emma and Joey"><img src="images/posters/road-final.jpg" alt="" width="160" height="90"><span>Road</span></button></li>
+      </ul>
+    </section>
+    <section class="steps" aria-labelledby="steps-h">
+      <h2 id="steps-h">How a shot gets made</h2>
+      <ol>
+        <li><h3>Block it out</h3><p>Simple shapes stand in for the cast, set and props.</p></li>
+        <li><h3>Lock the references</h3><p>Character, place and light are decided once.</p></li>
+        <li><h3>Generate and check</h3><p>The final has to match the blockout before it moves on.</p></li>
+      </ol>
+    </section>
+    <section class="full-films" aria-label="Full films">
+      <article id="emma-joey"><img src="images/posters/road-final.jpg" alt="" width="1280" height="720" loading="lazy"><div><h2>Emma and Joey</h2><p>A girl and her dog, from waking up to the ride home. 2:10</p></div><button class="btn" type="button" data-full="videos/full/emma-joey.mp4" data-film="emma-joey" data-title="Emma and Joey">Watch film</button></article>
+      <article id="landscape-run"><img src="images/posters/landscape-run.jpg" alt="" width="1280" height="720" loading="lazy"><div><h2>Steppe Run</h2><p>One running take across open grassland. 0:20</p></div><button class="btn" type="button" data-full="videos/full/landscape-run.mp4" data-film="landscape-run" data-title="Steppe Run">Watch film</button></article>
+    </section>
+    <a class="next" href="pixel.html"><span>Next</span><b style="view-transition-name:cat-pixel">Pixel art workflow</b></a>
+  </main>
+  <footer class="contact" id="contact">
+    <h2>Let’s make something.</h2>
+    <a class="mail" href="mailto:harshdalal2000@gmail.com" translate="no">harshdalal2000@gmail.com</a>
+    <p>Pune, India. Available for freelance. <a href="https://www.behance.net/harshdalal">See more on Behance</a></p>
+  </footer>
+  <dialog class="player" aria-labelledby="player-title">
+    <div class="player-bar"><h2 id="player-title"></h2><button type="button" class="player-close">Close</button></div>
+    <div class="player-body">
+      <video controls playsinline></video>
+      <div class="notes">
+        <div class="notes-story"><h3>The film</h3><p class="story"></p><p class="tools"></p></div>
+        <div><h3>How I made it</h3><ol class="flow"></ol></div>
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" id="films">{"emma-joey":{"story":"Emma wakes up and Joey is already waiting. Teeth, stairs, cereal, skateboard. This version plays the plain Blender scene beside the finished shot for the whole film.","made":[["Block it in Blender","Red figure, yellow dog, grey rooms. Only position, timing and camera matter here."],["Direct the camera","Lens, height and moves are set in 3D, where they are quick to change."],["Lock the look","Emma, Joey and the house get reference images, kept separate from the blockout."],["Generate to match","The model follows the blockout for space and camera, and performs the movement itself."],["Check side by side","Exactly what you see here. If the final drifts from the blockout, it is made again."]],"tools":"Blender, AI image and video models","img":"images/posters/emma-joey.jpg"},"landscape-run":{"story":"A friend runs ahead, someone films on a phone, and a herd of yaks crosses in the distance. Twenty seconds, one take, no cuts.","made":[["Turn the script into numbers","Where she is, where the herd is and what the camera sees, second by second."],["Block it in Blender","A simple figure on rolling ground, with a camera that shakes and swings like a phone in a running hand."],["Check the framing","A zoom that had her blocking the herd was caught and fixed here, before anything was generated."],["Add two references","One character sheet for her, one image for the light and grass."],["Generate the take","Seedance 2.5 follows the blockout. This one landed in a single generation."]],"tools":"Blender, Seedance 2.5","img":"images/posters/landscape-run.jpg"}}</script>
+
+  <script src="site.js?v=mxyfd9br" defer></script>
+  <script src="bg.js?v=mxyfd9br" defer></script>
+</body>
+</html>
