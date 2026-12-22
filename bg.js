@@ -20,7 +20,7 @@ uniform float uTime;
 uniform float uScroll;   // pixels scrolled / viewport height
 uniform float uInk;      // ink strength (lighter on touch screens)
 uniform float uPx;       // canvas pixels per CSS pixel
-uniform float uOff;      // home scene only: pixels the hero has scrolled up
+uniform float uOff;      // home only: canvas pixels the hero has scrolled up
 
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){
@@ -38,7 +38,7 @@ float terrain(vec2 p){
 
 void main(){
   float aspect = uRes.x / uRes.y;
-  vec2 uv = (gl_FragCoord.xy + vec2(0., uOff)) / uRes;
+  vec2 uv = gl_FragCoord.xy / uRes;
   vec2 sp = vec2(uv.x * aspect, uv.y);
   vec3 paper = vec3(0.);     // the page colour
   vec3 col = paper;
@@ -47,6 +47,7 @@ void main(){
   float dist = length(sp - cp);
   // Soft, slightly uneven edge to the revealed area.
   float reveal = 1. - smoothstep(.08, .34, dist + (noise(sp * 8. + uTime * .15) - .5) * .05);
+  if (uOff > 0.) reveal *= 1. - smoothstep(uOff - .22 * uRes.y, uOff, gl_FragCoord.y); // fade in below the opening, whose lines are typed
 
   if (reveal > .002) {
     vec2 p = sp * 2.6 + vec2(0., -uScroll * 1.4);   // drifts with the page
@@ -91,7 +92,7 @@ void main(){
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = n => gl.getUniformLocation(prog, n);
-  const uRes = U('uRes'), uCur = U('uCur'), uTime = U('uTime'), uScroll = U('uScroll'), uInk = U('uInk'), uPx = U('uPx');
+  const uRes = U('uRes'), uCur = U('uCur'), uTime = U('uTime'), uScroll = U('uScroll'), uInk = U('uInk'), uPx = U('uPx'), uOff = U('uOff');
 
   // Full resolution so the pen lines stay crisp.
   function resize() {
@@ -128,13 +129,14 @@ void main(){
     cur.x += (target.x - cur.x) * k;
     cur.y += (target.y - cur.y) * k;
     const past = hero ? Math.max(0, -hero.getBoundingClientRect().top) / innerHeight : 0; // how far the pinned opening has left
-    if (heroInk) {   // the home scene draws the same lines behind the bouquet
+    if (heroInk) {   // the home scene types the same lines behind the bouquet
       heroInk.x = cur.x; heroInk.y = cur.y; heroInk.t = reduceMotion ? 0 : t / 1000;
       if (!past && hero.classList.contains('has-3d')) return;
     }
     gl.uniform2f(uCur, cur.x, cur.y);
     gl.uniform1f(uTime, reduceMotion ? 0 : t / 1000);
     gl.uniform1f(uScroll, scrollY / innerHeight);
+    gl.uniform1f(uOff, hero && hero.classList.contains('has-3d') ? past * canvas.height : 0);
     const quiet = heroInk ? Math.min(1, past * 1.4) : 1; // full strength only behind the opening
     gl.uniform1f(uInk, touch ? .45 - quiet * .15 : .95 - quiet * .57);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

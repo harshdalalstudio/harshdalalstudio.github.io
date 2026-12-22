@@ -29,17 +29,6 @@ garden.add(bouquet);
 const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
 camera.position.z = 8;
 
-// ---------- Neon ink lines (shader shared with bg.js), behind everything so the cards cover them ----------
-const ink = window.INK && new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
-  uniforms: { uRes: { value: new THREE.Vector2() }, uCur: { value: new THREE.Vector2() }, uTime: { value: 0 }, uScroll: { value: 0 }, uInk: { value: window.INK.ink }, uPx: { value: renderer.getPixelRatio() }, uOff: { value: 0 } },
-  depthWrite: false,
-  vertexShader: 'void main(){ gl_Position = vec4(position.xy, .9999, 1.); }',
-  fragmentShader: window.INK.frag.replace(/#extension.*\n/, '').replace('precision highp float;', '').replace('#define HAS_DERIV', '')
-    .replace(/^/, '#define HAS_DERIV\n')
-    .replace('gl_FragColor = vec4(col, 1.);', 'gl_FragColor = vec4(pow(min(col, 1.), vec3(2.2)), 1.);\n#include <colorspace_fragment>'),
-}));
-if (ink) { ink.frustumCulled = false; ink.renderOrder = -1; scene.add(ink); }
-
 // ---------- Characters: one row per material, light to heavy ----------
 const SETS = [
   ' .:-+xo%8@@@', // 0 rose
@@ -52,8 +41,38 @@ const SETS = [
   ' ♥♥♥♥♥♥♥♥♥♥♥', // 7 hearts
   ' .::**ooo**+', // 8 small filler flowers
   ' ..::ooo@@@@', // 9 flower centres
+  ' -/|\\', // 10 contour lines behind the flowers
 ];
 const GLYPHS = 12;
+
+// ---------- Contour lines behind the flowers: same terrain as bg.js, typed on the flowers' character grid ----------
+const grid = { uCell: { value: new THREE.Vector2() }, uAtlas: { value: null } };
+const LINES = 10; // the row of SETS that holds - / | \
+const ink = window.INK && new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+  uniforms: { ...grid, uRes: { value: new THREE.Vector2() }, uCur: { value: new THREE.Vector2() }, uTime: { value: 0 }, uScroll: { value: 0 }, uInk: { value: window.INK.ink }, uPx: { value: renderer.getPixelRatio() }, uOff: { value: 0 } },
+  depthWrite: false,
+  vertexShader: 'void main(){ gl_Position = vec4(position.xy, .9999, 1.); }',
+  fragmentShader: window.INK.frag.split('void main')[0].replace(/#(extension|define).*\n?/g, '').replace('precision highp float;', '') + `
+    uniform vec2 uCell; uniform sampler2D uAtlas;
+    float level(vec2 px){ return terrain(px / uRes.y * 2.6 + vec2(0., -uScroll * 1.4)) * 17.; }
+    void main(){
+      gl_FragColor = vec4(0., 0., 0., 1.);
+      vec2 f = fract(gl_FragCoord.xy / uCell), c = (floor(gl_FragCoord.xy / uCell) + .5) * uCell + vec2(0., uOff);
+      vec2 sp = c / uRes.y;
+      float reveal = 1. - smoothstep(.1, .4, length(sp - uCur * vec2(uRes.x / uRes.y, 1.)) + (noise(sp * 8. + uTime * .15) - .5) * .05);
+      reveal *= smoothstep(0., .22, gl_FragCoord.y / uRes.y); // fades out where the page's pen lines begin
+      if (reveal < .02) return;
+      float v = level(c);
+      vec2 g = vec2(level(c + vec2(uCell.x, 0.)), level(c + vec2(0., uCell.y))) - v; // change per character
+      if (abs(fract(v) - .5) > .5 * max(abs(g.x), abs(g.y))) return;                 // no line through this character
+      vec2 t = vec2(-g.y / uCell.y, g.x / uCell.x);                                  // the way the line runs
+      float slope = abs(t.y) / max(abs(t.x), 1e-6);
+      float glyph = slope < .45 ? 1. : slope > 2.6 ? 3. : t.x * t.y > 0. ? 2. : 4.;
+      float on = texture2D(uAtlas, vec2((glyph + f.x) / ${GLYPHS}., 1. - (${LINES}. + 1. - f.y) / ${SETS.length}.)).r;
+      gl_FragColor.rgb = vec3(.13, .36, .78) * on * reveal * uInk;
+    }`,
+}));
+if (ink) { ink.frustumCulled = false; ink.renderOrder = -1; scene.add(ink); }
 
 // ---------- Bouquet ----------
 let seed = 7;
@@ -212,7 +231,7 @@ const heartsU = { uTime: U.uTime, uRing: { value: new THREE.Vector4() }, uCells:
 // ---------- From pixels to characters ----------
 const cells = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
 const ascii = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
-  uniforms: { uCells: { value: cells.texture }, uGrid: heartsU.uCells, uCell: { value: new THREE.Vector2() }, uAtlas: { value: null }, uTime: U.uTime, uHot: U.uHot, uHeat: U.uHeat, uBlue: { value: 0 } },
+  uniforms: { uCells: { value: cells.texture }, uGrid: heartsU.uCells, ...grid, uTime: U.uTime, uHot: U.uHot, uHeat: U.uHeat, uBlue: { value: 0 } },
   transparent: true, depthTest: false, depthWrite: false,
   vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0., 1.); }',
   fragmentShader: `uniform sampler2D uCells, uAtlas; uniform vec2 uGrid, uCell; uniform float uTime, uHot, uHeat, uBlue;
@@ -246,7 +265,7 @@ function drawAtlas(cw, ch) {
   c.font = `700 ${Math.round(ch * .94)}px ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace`;
   SETS.forEach((set, y) => [...set].forEach((g, x) => { c.save(); c.beginPath(); c.rect(x * cw, y * ch, cw, ch); c.clip(); c.fillText(g, (x + .5) * cw, (y + .54) * ch, cw * 1.05); c.restore(); }));
   const t = new THREE.CanvasTexture(cv); t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false;
-  ascii.material.uniforms.uAtlas.value?.dispose(); ascii.material.uniforms.uAtlas.value = t;
+  grid.uAtlas.value?.dispose(); grid.uAtlas.value = t;
 }
 
 // ---------- Layout ----------
@@ -257,7 +276,7 @@ function resize() {
   renderer.setSize(w, h, false);
   const W = canvas.width, H = canvas.height; portrait = w / h < 1.1;
   const ch = Math.round((portrait ? 7.5 : Math.max(10, h / 80)) * dpr), cw = Math.round(ch * .6), cols = Math.ceil(W / cw), rows = Math.ceil(H / ch);
-  heartsU.uCells.value.set(cols, rows); ascii.material.uniforms.uCell.value.set(cw, ch); cells.setSize(cols * 2, rows * 2); drawAtlas(cw, ch);
+  heartsU.uCells.value.set(cols, rows); grid.uCell.value.set(cw, ch); cells.setSize(cols * 2, rows * 2); drawAtlas(cw, ch);
   camera.aspect = W / H; camera.setViewOffset(W, H, 0, H - rows * ch, cols * cw, rows * ch); // the grid can hang over the right and top edges
   halfH = Math.tan(THREE.MathUtils.degToRad(17.5)) * 8; halfW = halfH * camera.aspect;
   if (portrait) { // below the name on phones
