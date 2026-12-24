@@ -1,4 +1,4 @@
-// Home scene: a bouquet drawn in text characters. Five of its flowers are the five kinds of work.
+// Home scene: a bouquet drawn in text characters. One large flower for each kind of work.
 //   opening screen: the stems grow, still in bud, while the page loads
 //   hero:           the flowers open; scrolling turns the bouquet once while the hero stays pinned
 // Drag to turn it. Point at a flower to light it up, click it to open its page.
@@ -42,6 +42,7 @@ const SETS = [
   ' .::**ooo**+', // 8 small filler flowers
   ' ..::ooo@@@@', // 9 flower centres
   ' -/|\\', // 10 contour lines behind the flowers
+  ' .:-=+tTYY##', // 11 anemone
 ];
 const GLYPHS = 12;
 
@@ -113,6 +114,10 @@ const FLOWER = {
     whorl(h, a, 9, id, 9, s, { len: .25, wide: .11, shut: .5, open: 1.36, shade: .8 }); // the seed head
     whorl(h, a, 9, id, 6, s, { len: .13, wide: .07, shut: .4, open: 1.15, shade: 1.3 }, .3);
   },
+  edits(h, a, id, s) { // anemone with one petal swapped: only the chosen thing changes
+    for (let i = 0; i < 8; i++) petal(h, a, i === 1 ? 7 : 11, id, { az: i * Math.PI / 4, len: .56 * s, wide: .24 * s, base: .06 * s, shut: .12, open: 1.25, bend: .22, shade: i === 1 ? 1.3 : i % 2 ? .78 : 1 });
+    whorl(h, a, 9, id, 12, s, { len: .2, wide: .03, shut: .05, open: .95, bend: .3, shade: 1.2 });
+  },
   '3d'(h, a, id, s) { // lily
     whorl(h, a, 4, id, 3, s, { len: .84, wide: .17, shut: .06, open: .5, bend: 1.25 });
     whorl(h, a, 4, id, 3, s, { len: .8, wide: .2, shut: .04, open: .4, bend: 1.2, shade: .85 }, Math.PI / 3);
@@ -126,9 +131,9 @@ const stem = (head, r = .03) => {
   stems.push({ curve: new THREE.CatmullRomCurve3([tail, KNOT.clone().addScaledVector(out, .06), V(head.x * .55, KNOT.y + (head.y - KNOT.y) * .5, head.z * .55), head]), r });
 };
 const heads = WORK.map((w, i) => {
-  const a = i * STEP, y = [.3, .52, .5, .54, .48][i], h = V(Math.sin(a) * .9, y, Math.cos(a) * .9);
+  const a = i * STEP, y = [.3, .52, .42, .54, .4, .5][i], h = V(Math.sin(a) * .9, y, Math.cos(a) * .9);
   const axis = V(Math.sin(a) * .95, .52, Math.cos(a) * .95).normalize();
-  FLOWER[w.id](h, axis, i + 1, [.82, .82, .84, .86, .76][i]); stem(h, .034);
+  FLOWER[w.id](h, axis, i + 1, [.78, .76, .78, .8, .8, .72][i]); stem(h, .034);
   for (let n = 0; n < 1; n++) petal(h.clone().multiplyScalar(.86).setY(y - .16), V(0, 1, 0), 5, 0, { az: a + (n ? .75 : -.75) + rnd(-.2, .2), len: rnd(.6, .78), wide: .13, shut: .3, open: rnd(1.1, 1.5), bend: .45, shade: .75 }); // three.js x = sin, so az is measured the same way in the shader
   return h;
 });
@@ -168,7 +173,7 @@ const OUT = `vec4 pack(float b, float set, float id){ return vec4(clamp(b, .09, 
     vertexShader: `attribute vec2 aP, aKind; attribute vec4 aA, aB; attribute vec3 aHead, aAxis; varying vec3 vN; varying vec4 vI; varying float vHot; ${MOVE}
       void main(){
         float id = aKind.y, hot = abs(id - uHot) < .5 && id > .5 ? uHeat : 0.;
-        float b = smoothstep(0., 1., clamp(uBloom * 1.7 - id * .14 - (id < .5 ? .1 : 0.), 0., 1.)), t = aP.x, s = aP.y;
+        float b = smoothstep(0., 1., clamp(uBloom * 1.9 - id * .14 - (id < .5 ? .1 : 0.), 0., 1.)), t = aP.x, s = aP.y;
         float a0 = mix(aB.x, aB.y, b * (1. + hot * .1)), k = aB.z * b + 1e-3, a = a0 + k * t, L = aA.y * mix(.72, 1. + hot * .12, b);
         float r = aA.w + L * (cos(a0) - cos(a)) / k, y = L * (sin(a) - sin(a0)) / k;
         float w = aA.z * mix(.55, 1. + hot * .1, b) * pow(t + .02, .6) * sqrt(max(.02, 1. - t * t * t * t));
